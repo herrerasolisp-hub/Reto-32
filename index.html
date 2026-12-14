@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Ejecución de Métodos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Registro de Ejecución de Métodos</h1>
+    <p>Demostración de decoradores en JavaScript con Babel en el navegador</p>
+  </header>
+
+  <main class="container">
+    <section class="control-panel" aria-label="Controles de ejecución">
+      <button id="btn-ejecutar" class="btn-primary" type="button">
+        Ejecutar método decorado
+      </button>
+      <button id="btn-limpiar" class="btn-secondary" type="button">
+        Limpiar registros
+      </button>
+    </section>
+
+    <section class="log-panel" aria-label="Historial de ejecuciones">
+      <div class="log-header">
+        <h2>Historial en pantalla</h2>
+        <span id="contador-ejecuciones" class="badge">0 ejecuciones</span>
+      </div>
+      <ul id="lista-registros" class="log-list"></ul>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script id="codigo-decoradores" type="text/plain" src="script.js"></script>
+  <script>
+    (async () => {
+      const respuesta = await fetch("script.js");
+      const codigoOriginal = await respuesta.text();
+
+      const { code } = Babel.transform(codigoOriginal, {
+        presets: [Babel.availablePresets["env"]],
+        plugins: [
+          [Babel.availablePlugins["proposal-decorators"], { version: "legacy" }]
+        ]
+      });
+
+      const scriptEjecutable = document.createElement("script");
+      scriptEjecutable.textContent = code;
+      document.body.appendChild(scriptEjecutable);
+    })();
+  </script>
+</body>
+</html>
